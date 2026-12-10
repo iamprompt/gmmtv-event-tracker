@@ -23,6 +23,9 @@ DATE = re.compile(r"^\s*(\d{1,2})\s*([A-Z]{3})\s*(\d{4})\s*$", re.I)
 CLOCK = re.compile(r"^(0?[1-9]|1[0-2]):([0-5]\d)\s*(AM|PM)(?:\s|$)", re.I)
 SCHEDULE = re.compile(r"^(?:\[update\]\s*)?artist\s+(?:programs?\s*&\s*)?events\s*$", re.I)
 CHANGE = re.compile(r"cancel|reschedul|postpon|ยกเลิก|เลื่อน", re.I)
+HASHTAG = re.compile(r"(?<![\w#])#[\w\u0300-\u036f\u0e31\u0e34-\u0e3a\u0e47-\u0e4e]+")
+SOCIAL_HANDLE = re.compile(r"^[\s(@©®•●◎○◉]*[@©®•●◎○◉]\s*[\w.]+$")
+ARTIST_LABEL = re.compile(r"[^\W\d_]+(?:[ .’'-][^\W\d_]+)*")
 MAX_RESPONSE = 12 * 1024 * 1024
 
 
@@ -96,6 +99,33 @@ def dates(lines):
     return result
 
 
+def unique_strings(values):
+    result = {}
+    for value in values:
+        value = value.strip()
+        if value:
+            result.setdefault(unicodedata.normalize("NFKC", value).casefold(), value)
+    return list(result.values())
+
+
+def artist_names(lines):
+    portrait_lines = [line for line in lines if line["y"] < 0.67]
+    names = []
+    for handle in portrait_lines:
+        if not SOCIAL_HANDLE.fullmatch(handle["text"].strip()):
+            continue
+        labels = [
+            line for line in portrait_lines
+            if 0.009 < line["y"] - handle["y"] < 0.09
+            and abs(line["x"] - handle["x"]) < 0.11
+            and line["text"].isupper()
+            and ARTIST_LABEL.fullmatch(line["text"])
+        ]
+        if labels:
+            names.append(max(labels, key=lambda line: line["height"])["text"])
+    return unique_strings(names)
+
+
 def parse_poster(ocr, posted_at):
     lines = ocr["lines"]
     header = [line for line in lines if 0.797 < line["y"] < 0.88]
@@ -137,11 +167,20 @@ def parse_poster(ocr, posted_at):
     flags = [flag for flag, value in (
         ("unconfirmed_date", confirmed_date), ("unreadable_time", start), ("unreadable_title", title)
     ) if not value]
+    note_lines = [
+        line["text"] for line in lines
+        if re.search(r"หมายเหตุ|\bnote\s*:|\binvite(?:d)? only\b", line["text"], re.I)
+    ]
     return {
         "title": title,
         "date_local": confirmed_date.isoformat() if confirmed_date else None,
         "time_local": start,
         "detail": detail,
+        "artists": artist_names(lines),
+        "note": "\n".join(unique_strings([*detail, *note_lines])) or None,
+        "hashtags": unique_strings(
+            tag for line in lines if line["y"] > 0.64 for tag in HASHTAG.findall(line["text"])
+        ),
         "flags": flags,
     }
 
@@ -179,7 +218,10 @@ def update(state, posts, executable, refresh=False):
             continue
         source = f"https://x.com/GMMTV/status/{post_id}"
         published = datetime.fromtimestamp(post["created_timestamp"], timezone.utc)
-        record = {"published_at": published.isoformat(), "source": source, "posters": {}}
+        record = {
+            "published_at": published.isoformat(), "source": source, "posters": {},
+            "hashtags": unique_strings(HASHTAG.findall(caption)),
+        }
         if change:
             record["review"] = first_line
         else:
@@ -194,7 +236,7 @@ def update(state, posts, executable, refresh=False):
 
 
 def event_records(state, overrides):
-    events = {}
+    groups = {}
     queued = []
     for post_id, post in state["posts"].items():
         if post.get("review") and post_id not in overrides.get("reviewed_posts", []):
@@ -219,14 +261,51 @@ def event_records(state, overrides):
             uid = hashlib.sha256(key.encode()).hexdigest()[:32] + "@gmmtv-event-tracker"
             record = {
                 "uid": uid, "start": start, "title": fields["title"], "source": post["source"],
-                "detail": fields["detail"], "updated": datetime.fromisoformat(post["published_at"]),
+                "detail": fields.get("detail", []), "updated": datetime.fromisoformat(post["published_at"]),
+                "artists": fields.get("artists", []),
+                "note": fields.get("note", "\n".join(fields.get("detail", [])) or None),
+                "hashtags": [
+                    *fields.get("hashtags", []),
+                    *overrides.get("post_hashtags", {}).get(post_id, post.get("hashtags", [])),
+                ],
                 "cancelled": fields.get("cancelled", False), "sequence": fields.get("sequence", 0),
             }
-            if uid not in events or (record["sequence"], record["updated"]) >= (
-                events[uid]["sequence"], events[uid]["updated"]
-            ):
-                events[uid] = record
-    return sorted(events.values(), key=lambda event: (event["start"], event["uid"])), queued
+            groups.setdefault(uid, []).append(record)
+    events = []
+    for records in groups.values():
+        ordered = sorted(records, key=lambda item: (item["sequence"], item["updated"]), reverse=True)
+        event = ordered[0].copy()
+        current = [
+            item for item in ordered
+            if (item["start"], item["sequence"], item["cancelled"]) ==
+            (event["start"], event["sequence"], event["cancelled"])
+        ]
+        for field in ("artists", "hashtags"):
+            event[field] = unique_strings(value for item in current for value in item[field])
+        notes = unique_strings(line for item in current if item["note"] for line in item["note"].splitlines())
+        event["note"] = "\n".join(notes) or None
+        events.append(event)
+    return sorted(events, key=lambda event: (event["start"], event["uid"])), queued
+
+
+def website_events(events):
+    return {
+        "schema_version": 1,
+        "events": [
+            {
+                "id": event["uid"],
+                "title": event["title"],
+                "artists": event["artists"],
+                "starts_at": event["start"].isoformat(),
+                "timezone": BANGKOK.key,
+                "note": event["note"],
+                "hashtags": event["hashtags"],
+                "status": "cancelled" if event["cancelled"] else "scheduled",
+                "source_url": event["source"],
+            }
+            for event in events
+        ],
+    }
 
 
 def escape(value):
@@ -312,6 +391,7 @@ def main():
     events, review = event_records(state, overrides)
     args.output.mkdir(parents=True, exist_ok=True)
     (args.output / "calendar.ics").write_bytes(calendar(events))
+    write_json(args.output / "events.json", website_events(events))
     if not args.render_only:
         write_json(args.state, state)
     print(json.dumps({"events": len(events), "review": review}, ensure_ascii=False, indent=2))

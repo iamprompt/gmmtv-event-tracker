@@ -4,31 +4,200 @@
       "title": "ONE PIECE EMOTION: Press Conference",
       "date_local": "2026-12-11",
       "time_local": "13:00:00",
-      "detail": ["Phuwin", "Cloud 11, Bangkok (BTS Punnawithi Station)"]
+      "detail": [
+        "Phuwin",
+        "Cloud 11, Bangkok (BTS Punnawithi Station)"
+      ],
+      "artists": [
+        "Phuwin"
+      ],
+      "note": "Cloud 11, Bangkok (BTS Punnawithi Station)",
+      "hashtags": []
     },
     "2130941812911337472": {
       "title": "CRV Live Shopee x PHUWIN",
       "date_local": "2026-12-11",
       "time_local": "19:00:00",
-      "detail": ["Phuwin", "Shopee: CeraVe official shop"]
+      "detail": [
+        "Phuwin",
+        "Shopee: CeraVe official shop"
+      ],
+      "artists": [
+        "Phuwin"
+      ],
+      "note": "Shopee: CeraVe official shop",
+      "hashtags": []
     },
     "2130941812907110400": {
       "title": "Hello Sunshine, Hello Best Skin with Film & Lunar",
       "date_local": "2026-12-12",
       "time_local": "12:00:00",
-      "detail": ["Film and Lunar", "Shopee: L’Oréal Paris"]
+      "detail": [
+        "Film and Lunar",
+        "Shopee: L’Oréal Paris"
+      ],
+      "artists": [
+        "Film",
+        "Lunar"
+      ],
+      "note": "Shopee: L’Oréal Paris",
+      "hashtags": [
+        "#LOrealUVDefenderxFilmLunar"
+      ]
     },
     "2130941812902920192": {
       "title": "Dr.G 12.12 TikTok Live",
       "date_local": "2026-12-12",
       "time_local": "15:00:00",
-      "detail": ["Nut and Hong", "TikTok: @Dr.gthailand"]
+      "detail": [
+        "Nut and Hong",
+        "TikTok: @Dr.gthailand"
+      ],
+      "artists": [
+        "Nut",
+        "Hong"
+      ],
+      "note": "TikTok: @Dr.gthailand",
+      "hashtags": [
+        "#DrGXNutHong"
+      ]
     },
     "2130941812902924288": {
       "title": "Unlock Your Best Glass Skin with Sky",
       "date_local": "2026-12-12",
       "time_local": "18:00:00",
-      "detail": ["Sky", "Shopee: L’Oréal Paris"]
+      "detail": [
+        "Sky",
+        "Shopee: L’Oréal Paris"
+      ],
+      "artists": [
+        "Sky"
+      ],
+      "note": "Shopee: L’Oréal Paris",
+      "hashtags": [
+        "#LOrealPDRNSerumxSky"
+      ]
+    },
+    "2130636083105087488": {
+      "title": "Tops Online x Liese feat. ANY | Exclusive Hair Color Live",
+      "date_local": "2026-12-10",
+      "time_local": "19:00:00",
+      "detail": [
+        "TikTok: @liese_Thailand"
+      ],
+      "artists": [
+        "ANY"
+      ],
+      "note": "TikTok: @liese_Thailand",
+      "hashtags": [
+        "#LiesexANY"
+      ],
+      "event_key": "2026-12-10T19:00:00+07:00-topsonlinexliesefeatanyiexclusivehaircolorlive"
+    },
+    "2130636107775959040": {
+      "title": "Exclusive avocado x namtan",
+      "date_local": "2026-12-10",
+      "time_local": "19:30:00",
+      "detail": [
+        "Instagram / TikTok: avocado.simplewear"
+      ],
+      "artists": [
+        "Namtan",
+        "Godji"
+      ],
+      "note": "Instagram / TikTok: avocado.simplewear",
+      "hashtags": [
+        "#avocadoxnamtan",
+        "#AvocadoSimplewear"
+      ]
+    },
+    "2130636130601324545": {
+      "title": "Love Letter Wishes Dunk",
+      "date_local": "2026-12-11",
+      "time_local": "18:00:00",
+      "detail": [
+        "Closed event for eligible attendees only."
+      ],
+      "artists": [
+        "Dunk"
+      ],
+      "note": "Closed event for eligible attendees only.",
+      "hashtags": []
+    },
+    "2130636166122844160": {
+      "title": "Uranus clinic Celebrate 2026",
+      "date_local": "2026-12-11",
+      "time_local": "17:00:00",
+      "detail": [
+        "The Mall Lifestore Bangkapi"
+      ],
+      "artists": [
+        "Bright Rapheephong"
+      ],
+      "note": "The Mall Lifestore Bangkapi",
+      "hashtags": []
+    },
+    "2130636229855289344": {
+      "title": "Uranus clinic Celebrate 2026",
+      "date_local": "2026-12-12",
+      "time_local": "15:00:00",
+      "detail": [
+        "The Mall Lifestore Bangkapi"
+      ],
+      "artists": [
+        "Gun"
+      ],
+      "note": "The Mall Lifestore Bangkapi",
+      "hashtags": []
+    },
+    "2130636474899107840": {
+      "title": "Infinity Medical Clinic",
+      "date_local": "2026-12-12",
+      "time_local": "17:00:00",
+      "detail": [
+        "Central Rama 3"
+      ],
+      "artists": [
+        "Junior",
+        "Lunar"
+      ],
+      "note": "Central Rama 3",
+      "hashtags": []
+    },
+    "2130636298759397376": {
+      "title": "Infinity Medical Clinic",
+      "date_local": "2026-12-13",
+      "time_local": "17:00:00",
+      "detail": [
+        "Central Chiangrai"
+      ],
+      "artists": [
+        "Perth"
+      ],
+      "note": "Central Chiangrai",
+      "hashtags": []
+    },
+    "2130636321714786305": {
+      "title": "Uranus clinic Celebrate 2026",
+      "date_local": "2026-12-13",
+      "time_local": "15:00:00",
+      "detail": [
+        "The Mall Lifestore Bangkapi"
+      ],
+      "artists": [
+        "Surf",
+        "Java"
+      ],
+      "note": "The Mall Lifestore Bangkapi",
+      "hashtags": []
     }
+  },
+  "post_hashtags": {
+    "2130941820742009157": [
+      "#GMMTV"
+    ],
+    "2130636526753386590": [
+      "#GMMTV"
+    ]
   }
 }
