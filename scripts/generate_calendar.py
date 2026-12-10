@@ -35,7 +35,7 @@ def fetch(url):
                     raise ValueError("Response exceeds size limit")
                 return data
         except HTTPError as error:
-            if error.code not in {429, 500, 502, 503, 504} or attempt == 2:
+            if error.code not in {404, 429, 500, 502, 503, 504} or attempt == 2:
                 raise
         except (TimeoutError, URLError):
             if attempt == 2:
@@ -111,7 +111,8 @@ def parse_poster(ocr, posted_at):
         start = f"{hour:02}:{clock[2]}:00"
         title_lines = [
             item for item in lines
-            if 0.009 < line["y"] - item["y"] < 0.045
+            if 0.009 < line["y"] - item["y"] < 0.055
+            and line["y"] + line["height"] - item["y"] - item["height"] < 0.055
             and item["x"] < 0.25
             and item["height"] >= line["height"] * 0.47
         ]
@@ -155,12 +156,14 @@ def recognize(photos, executable):
     return json.loads(result.stdout)
 
 
-def update(state, posts, executable):
+def update(state, posts, executable, refresh=False):
     seen_posts = state["posts"]
     unique = {post["id"]: post for post in posts}
     for post in sorted(unique.values(), key=lambda item: item["created_timestamp"]):
         post_id = post["id"]
-        if post_id in seen_posts or (post.get("author") or {}).get("screen_name", "").lower() != "gmmtv":
+        if (post.get("author") or {}).get("screen_name", "").lower() != "gmmtv":
+            continue
+        if post_id in seen_posts and not refresh:
             continue
         caption = post.get("text", "").strip()
         first_line = caption.splitlines()[0].strip() if caption else ""
@@ -293,7 +296,7 @@ def main():
             checkpoint = datetime.fromisoformat(state["checkpoint"]) if state["checkpoint"] else now - timedelta(hours=24)
             posts = list(timeline((checkpoint - timedelta(hours=2)).timestamp()))
         previous_count = len(state["posts"])
-        update(state, posts, args.ocr)
+        update(state, posts, args.ocr, refresh=bool(args.post))
         if not args.post and (
             not state["checkpoint"] or len(state["posts"]) != previous_count
             or now - checkpoint >= timedelta(hours=4)
