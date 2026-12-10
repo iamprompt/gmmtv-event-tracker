@@ -1,0 +1,74 @@
+name: Update GMMTV calendar
+
+on:
+  schedule:
+    - cron: '13,43 * * * *'
+  workflow_dispatch:
+    inputs:
+      post_id:
+        description: 'Optional X post ID to process'
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gmmtv-calendar
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: macos-26
+    timeout-minutes: 25
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - name: Fetch and extract events
+        id: sync
+        continue-on-error: true
+        shell: bash
+        env:
+          POST_ID: ${{ inputs.post_id }}
+        run: |
+          args=(--ocr scripts/ocr.swift)
+          if [[ -n "$POST_ID" ]]; then
+            args+=(--post "$POST_ID")
+          fi
+          python3 scripts/generate_calendar.py "${args[@]}"
+      - name: Preserve successful sync
+        if: steps.sync.outcome == 'success'
+        env:
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          git add data/state.json
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Update calendar state'
+            git push origin "HEAD:$DEFAULT_BRANCH"
+          fi
+      - name: Render saved calendar after sync failure
+        if: steps.sync.outcome == 'failure'
+        run: |
+          echo "::warning::The sync failed. Publishing the previously saved calendar."
+          echo 'Sync failed. The deployed feed uses the previously saved calendar.' >> "$GITHUB_STEP_SUMMARY"
+          python3 scripts/generate_calendar.py --render-only
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy calendar
+        id: deployment
+        uses: actions/deploy-pages@v4

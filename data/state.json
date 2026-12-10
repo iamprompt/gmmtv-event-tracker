@@ -1,0 +1,42 @@
+{
+  "checkpoint": null,
+  "posts": {
+    "2130941820742009157": {
+      "posters": {
+        "2130941812902920192": {
+          "date_local": null,
+          "detail": [],
+          "time_local": null,
+          "title": null
+        },
+        "2130941812902924288": {
+          "date_local": null,
+          "detail": [],
+          "time_local": null,
+          "title": null
+        },
+        "2130941812907110400": {
+          "date_local": null,
+          "detail": [],
+          "time_local": null,
+          "title": null
+        },
+        "2130941812911337472": {
+          "date_local": null,
+          "detail": [],
+          "time_local": null,
+          "title": null
+        },
+        "2130941812940681217": {
+          "date_local": null,
+          "detail": [],
+          "time_local": null,
+          "title": null
+        }
+      },
+      "published_at": "2026-12-10T08:24:55+00:00",
+      "source": "https://x.com/GMMTV/status/2130941820742009157"
+    }
+  },
+  "version": 1
+}
