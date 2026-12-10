@@ -50,27 +50,34 @@ def api(path):
 def timeline(since):
     cursor = None
     seen = set()
+    posts_since = []
     older_pages = 0
-    for _ in range(40):
-        query = {"count": 100}
+    for page_number in range(1, 41):
+        query = {"count": 20, "lang": "th"}
         if cursor:
             query["cursor"] = cursor
-        page = api(f"profile/gmmtv/statuses?{urlencode(query)}")
+        try:
+            page = api(f"profile/gmmtv/statuses?{urlencode(query)}")
+        except (TimeoutError, URLError) as error:
+            if not cursor:
+                raise
+            print(f"::warning::Timeline page {page_number} unavailable ({error}). Keeping the previous checkpoint.")
+            return posts_since, False
         if page.get("code") != 200 or not isinstance(page.get("results"), list):
             raise ValueError("Invalid FxTwitter timeline response")
         posts = [post for post in page["results"] if post.get("type") == "status"]
-        for post in posts:
-            if post["created_timestamp"] >= since:
-                yield post
+        posts_since.extend(post for post in posts if post["created_timestamp"] >= since)
         older = posts and all(post["created_timestamp"] < since for post in posts)
         older_pages = older_pages + 1 if older else 0
         cursor = (page.get("cursor") or {}).get("bottom")
         if not cursor or older_pages >= 2:
-            return
+            return posts_since, True
         if cursor in seen:
-            raise ValueError("FxTwitter repeated a pagination cursor")
+            print("::warning::FxTwitter repeated a pagination cursor. Keeping the previous checkpoint.")
+            return posts_since, False
         seen.add(cursor)
-    raise ValueError("FxTwitter scan limit reached before covering the checkpoint")
+    print("::warning::FxTwitter scan limit reached. Keeping the previous checkpoint.")
+    return posts_since, False
 
 
 def dates(lines):
@@ -294,10 +301,10 @@ def main():
         else:
             now = datetime.now(timezone.utc)
             checkpoint = datetime.fromisoformat(state["checkpoint"]) if state["checkpoint"] else now - timedelta(hours=24)
-            posts = list(timeline((checkpoint - timedelta(hours=2)).timestamp()))
+            posts, complete = timeline((checkpoint - timedelta(hours=2)).timestamp())
         previous_count = len(state["posts"])
         update(state, posts, args.ocr, refresh=bool(args.post))
-        if not args.post and (
+        if not args.post and complete and (
             not state["checkpoint"] or len(state["posts"]) != previous_count
             or now - checkpoint >= timedelta(hours=4)
         ):
