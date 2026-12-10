@@ -10,6 +10,12 @@ Fetch [events.json](https://iamprompt.github.io/gmmtv-event-tracker/events.json)
 
 The JSON and calendar are built from the same accepted events. Multiple posters for the same event contribute their artist names, notes, and hashtags. An empty artist or hashtag array means no values were available. Artist names and notes come from readable poster text or verified overrides.
 
+### Artist catalog
+
+Join an event's `artist_ids` to `artists[].id` in [artists.json](https://iamprompt.github.io/gmmtv-event-tracker/artists.json) for artist filters or profiles. The `artists` array in each event contains display names. Its `artist_credits` array includes the poster name, social platform, handle without `@`, and matching `artist_id`. Unmatched credits have a null `artist_id`.
+
+The local [artist catalog](data/artists.json) starts with performers and mascots verified from the source posters. Each entry includes its source links. Matching uses the social platform and exact handle, ignoring case and a leading `@`. Keep the artist ID when adding handles or changing a display name. To correct a poster handle, set its `artist_credits` in [data/overrides.json](data/overrides.json).
+
 ## Event review
 
 The workflow accepts the Artist Program & Events, Artist Programs & Events, and Artist Events caption variants. It checks that two OCR passes agree on the date and requires a readable start time and title. The layout checks target the GMMTV schedule template. Identical normalized titles and start times share a calendar entry. Event durations are omitted when unavailable.
@@ -26,4 +32,4 @@ On macOS with the Swift command-line tools and Python 3.10 or later installed:
 python3 scripts/generate_calendar.py --ocr scripts/ocr.swift
 ```
 
-Add `--post <id>` to process a known GMMTV announcement. Use `--render-only` to generate `_site/events.json` and `_site/calendar.ics` from the saved state and overrides without fetching posts or running OCR.
+Add `--post <id>` to process a known GMMTV announcement. Use `--render-only` to generate `_site/events.json`, `_site/artists.json`, and `_site/calendar.ics` from the saved data without fetching posts or running OCR.

@@ -1,0 +1,216 @@
+{
+  "schema_version": 1,
+  "official_catalog_url": "https://www.gmm-tv.com/artists",
+  "artists": [
+    {
+      "id": "any",
+      "name": "ANY",
+      "socials": [
+        {
+          "platform": "instagram",
+          "handle": "any.gmmtv"
+        }
+      ],
+      "source_urls": [
+        "https://x.com/GMMTV/status/2130636526753386590/photo/1"
+      ]
+    },
+    {
+      "id": "bright-rapheephong",
+      "name": "Bright Rapheephong",
+      "socials": [
+        {
+          "platform": "instagram",
+          "handle": "brightrpp"
+        }
+      ],
+      "source_urls": [
+        "https://x.com/GMMTV/status/2130636526753386590/photo/4"
+      ]
+    },
+    {
+      "id": "dunk-natachai",
+      "name": "Dunk",
+      "socials": [
+        {
+          "platform": "instagram",
+          "handle": "dunknatachai"
+        }
+      ],
+      "source_urls": [
+        "https://x.com/GMMTV/status/2130636526753386590/photo/3"
+      ]
+    },
+    {
+      "id": "film-rachanun",
+      "name": "Film",
+      "socials": [
+        {
+          "platform": "instagram",
+          "handle": "fr.racha"
+        }
+      ],
+      "source_urls": [
+        "https://x.com/GMMTV/status/2130941820742009157/photo/3"
+      ]
+    },
+    {
+      "id": "godji-tachakorn",
+      "name": "Godji",
+      "socials": [
+        {
+          "platform": "instagram",
+          "handle": "tamagodji"
+        }
+      ],
+      "source_urls": [
+        "https://x.com/GMMTV/status/2130636526753386590/photo/2"
+      ]
+    },
+    {
+      "id": "gun-atthaphan",
+      "name": "Gun",
+      "socials": [
+        {
+          "platform": "instagram",
+          "handle": "gun_atthaphan"
+        }
+      ],
+      "source_urls": [
+        "https://x.com/GMMTV/status/2130636526753386590/photo/5"
+      ]
+    },
+    {
+      "id": "hong-pichetpong",
+      "name": "Hong",
+      "socials": [
+        {
+          "platform": "instagram",
+          "handle": "hongshihoshi"
+        }
+      ],
+      "source_urls": [
+        "https://x.com/GMMTV/status/2130941820742009157/photo/4"
+      ]
+    },
+    {
+      "id": "java-bhobdhama",
+      "name": "Java",
+      "socials": [
+        {
+          "platform": "instagram",
+          "handle": "j.javabh"
+        }
+      ],
+      "source_urls": [
+        "https://x.com/GMMTV/status/2130636526753386590/photo/8"
+      ]
+    },
+    {
+      "id": "junior-panachai",
+      "name": "Junior",
+      "socials": [
+        {
+          "platform": "instagram",
+          "handle": "junniorrs"
+        }
+      ],
+      "source_urls": [
+        "https://x.com/GMMTV/status/2130636526753386590/photo/6"
+      ]
+    },
+    {
+      "id": "lunar",
+      "name": "Lunar",
+      "socials": [
+        {
+          "platform": "instagram",
+          "handle": "lunar.gmmtv"
+        }
+      ],
+      "source_urls": [
+        "https://x.com/GMMTV/status/2130941820742009157/photo/3",
+        "https://x.com/GMMTV/status/2130636526753386590/photo/6"
+      ]
+    },
+    {
+      "id": "namtan-tipnaree",
+      "name": "Namtan",
+      "socials": [
+        {
+          "platform": "instagram",
+          "handle": "namtan.tipnaree"
+        }
+      ],
+      "source_urls": [
+        "https://x.com/GMMTV/status/2130636526753386590/photo/2"
+      ]
+    },
+    {
+      "id": "nut-thanat",
+      "name": "Nut",
+      "socials": [
+        {
+          "platform": "instagram",
+          "handle": "nnutdan"
+        }
+      ],
+      "source_urls": [
+        "https://x.com/GMMTV/status/2130941820742009157/photo/4"
+      ]
+    },
+    {
+      "id": "perth-tanapon",
+      "name": "Perth",
+      "socials": [
+        {
+          "platform": "instagram",
+          "handle": "perthppe"
+        }
+      ],
+      "source_urls": [
+        "https://x.com/GMMTV/status/2130636526753386590/photo/7"
+      ]
+    },
+    {
+      "id": "phuwin",
+      "name": "Phuwin",
+      "socials": [
+        {
+          "platform": "instagram",
+          "handle": "phuwintang"
+        }
+      ],
+      "source_urls": [
+        "https://x.com/GMMTV/status/2130941820742009157/photo/1",
+        "https://x.com/GMMTV/status/2130941820742009157/photo/2"
+      ]
+    },
+    {
+      "id": "sky-wongravee",
+      "name": "Sky",
+      "socials": [
+        {
+          "platform": "instagram",
+          "handle": "skywongravee"
+        }
+      ],
+      "source_urls": [
+        "https://x.com/GMMTV/status/2130941820742009157/photo/5"
+      ]
+    },
+    {
+      "id": "surf-patchara",
+      "name": "Surf",
+      "socials": [
+        {
+          "platform": "instagram",
+          "handle": "swonsurf"
+        }
+      ],
+      "source_urls": [
+        "https://x.com/GMMTV/status/2130636526753386590/photo/8"
+      ]
+    }
+  ]
+}

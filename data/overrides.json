@@ -12,7 +12,14 @@
         "Phuwin"
       ],
       "note": "Cloud 11, Bangkok (BTS Punnawithi Station)",
-      "hashtags": []
+      "hashtags": [],
+      "artist_credits": [
+        {
+          "name": "Phuwin",
+          "platform": "instagram",
+          "handle": "phuwintang"
+        }
+      ]
     },
     "2130941812911337472": {
       "title": "CRV Live Shopee x PHUWIN",
@@ -26,7 +33,14 @@
         "Phuwin"
       ],
       "note": "Shopee: CeraVe official shop",
-      "hashtags": []
+      "hashtags": [],
+      "artist_credits": [
+        {
+          "name": "Phuwin",
+          "platform": "instagram",
+          "handle": "phuwintang"
+        }
+      ]
     },
     "2130941812907110400": {
       "title": "Hello Sunshine, Hello Best Skin with Film & Lunar",
@@ -43,6 +57,18 @@
       "note": "Shopee: L’Oréal Paris",
       "hashtags": [
         "#LOrealUVDefenderxFilmLunar"
+      ],
+      "artist_credits": [
+        {
+          "name": "Film",
+          "platform": "instagram",
+          "handle": "fr.racha"
+        },
+        {
+          "name": "Lunar",
+          "platform": "instagram",
+          "handle": "lunar.gmmtv"
+        }
       ]
     },
     "2130941812902920192": {
@@ -60,6 +86,18 @@
       "note": "TikTok: @Dr.gthailand",
       "hashtags": [
         "#DrGXNutHong"
+      ],
+      "artist_credits": [
+        {
+          "name": "Nut",
+          "platform": "instagram",
+          "handle": "nnutdan"
+        },
+        {
+          "name": "Hong",
+          "platform": "instagram",
+          "handle": "hongshihoshi"
+        }
       ]
     },
     "2130941812902924288": {
@@ -76,6 +114,13 @@
       "note": "Shopee: L’Oréal Paris",
       "hashtags": [
         "#LOrealPDRNSerumxSky"
+      ],
+      "artist_credits": [
+        {
+          "name": "Sky",
+          "platform": "instagram",
+          "handle": "skywongravee"
+        }
       ]
     },
     "2130636083105087488": {
@@ -92,7 +137,14 @@
       "hashtags": [
         "#LiesexANY"
       ],
-      "event_key": "2026-12-10T19:00:00+07:00-topsonlinexliesefeatanyiexclusivehaircolorlive"
+      "event_key": "2026-12-10T19:00:00+07:00-topsonlinexliesefeatanyiexclusivehaircolorlive",
+      "artist_credits": [
+        {
+          "name": "ANY",
+          "platform": "instagram",
+          "handle": "any.gmmtv"
+        }
+      ]
     },
     "2130636107775959040": {
       "title": "Exclusive avocado x namtan",
@@ -109,6 +161,18 @@
       "hashtags": [
         "#avocadoxnamtan",
         "#AvocadoSimplewear"
+      ],
+      "artist_credits": [
+        {
+          "name": "Namtan",
+          "platform": "instagram",
+          "handle": "namtan.tipnaree"
+        },
+        {
+          "name": "Godji",
+          "platform": "instagram",
+          "handle": "tamagodji"
+        }
       ]
     },
     "2130636130601324545": {
@@ -122,7 +186,14 @@
         "Dunk"
       ],
       "note": "Closed event for eligible attendees only.",
-      "hashtags": []
+      "hashtags": [],
+      "artist_credits": [
+        {
+          "name": "Dunk",
+          "platform": "instagram",
+          "handle": "dunknatachai"
+        }
+      ]
     },
     "2130636166122844160": {
       "title": "Uranus clinic Celebrate 2026",
@@ -135,7 +206,14 @@
         "Bright Rapheephong"
       ],
       "note": "The Mall Lifestore Bangkapi",
-      "hashtags": []
+      "hashtags": [],
+      "artist_credits": [
+        {
+          "name": "Bright Rapheephong",
+          "platform": "instagram",
+          "handle": "brightrpp"
+        }
+      ]
     },
     "2130636229855289344": {
       "title": "Uranus clinic Celebrate 2026",
@@ -148,7 +226,14 @@
         "Gun"
       ],
       "note": "The Mall Lifestore Bangkapi",
-      "hashtags": []
+      "hashtags": [],
+      "artist_credits": [
+        {
+          "name": "Gun",
+          "platform": "instagram",
+          "handle": "gun_atthaphan"
+        }
+      ]
     },
     "2130636474899107840": {
       "title": "Infinity Medical Clinic",
@@ -162,7 +247,19 @@
         "Lunar"
       ],
       "note": "Central Rama 3",
-      "hashtags": []
+      "hashtags": [],
+      "artist_credits": [
+        {
+          "name": "Junior",
+          "platform": "instagram",
+          "handle": "junniorrs"
+        },
+        {
+          "name": "Lunar",
+          "platform": "instagram",
+          "handle": "lunar.gmmtv"
+        }
+      ]
     },
     "2130636298759397376": {
       "title": "Infinity Medical Clinic",
@@ -175,7 +272,14 @@
         "Perth"
       ],
       "note": "Central Chiangrai",
-      "hashtags": []
+      "hashtags": [],
+      "artist_credits": [
+        {
+          "name": "Perth",
+          "platform": "instagram",
+          "handle": "perthppe"
+        }
+      ]
     },
     "2130636321714786305": {
       "title": "Uranus clinic Celebrate 2026",
@@ -189,7 +293,19 @@
         "Java"
       ],
       "note": "The Mall Lifestore Bangkapi",
-      "hashtags": []
+      "hashtags": [],
+      "artist_credits": [
+        {
+          "name": "Surf",
+          "platform": "instagram",
+          "handle": "swonsurf"
+        },
+        {
+          "name": "Java",
+          "platform": "instagram",
+          "handle": "j.javabh"
+        }
+      ]
     }
   },
   "post_hashtags": {

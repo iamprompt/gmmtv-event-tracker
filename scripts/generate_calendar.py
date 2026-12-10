@@ -15,6 +15,8 @@ from urllib.parse import urlencode, urlsplit
 from urllib.request import urlopen
 from zoneinfo import ZoneInfo
 
+from artist_catalog import catalog_index, handle_key, match_credits
+
 
 API = "https://api.fxtwitter.com/2"
 BANGKOK = ZoneInfo("Asia/Bangkok")
@@ -24,7 +26,7 @@ CLOCK = re.compile(r"^(0?[1-9]|1[0-2]):([0-5]\d)\s*(AM|PM)(?:\s|$)", re.I)
 SCHEDULE = re.compile(r"^(?:\[update\]\s*)?artist\s+(?:programs?\s*&\s*)?events\s*$", re.I)
 CHANGE = re.compile(r"cancel|reschedul|postpon|ยกเลิก|เลื่อน", re.I)
 HASHTAG = re.compile(r"(?<![\w#])#[\w\u0300-\u036f\u0e31\u0e34-\u0e3a\u0e47-\u0e4e]+")
-SOCIAL_HANDLE = re.compile(r"^[\s(@©®•●◎○◉]*[@©®•●◎○◉]\s*[\w.]+$")
+SOCIAL_HANDLE = re.compile(r"^[\s(@©®•●◎○◉]*[@©®•●◎○◉]\s*([\w.]+)$")
 ARTIST_LABEL = re.compile(r"[^\W\d_]+(?:[ .’'-][^\W\d_]+)*")
 MAX_RESPONSE = 12 * 1024 * 1024
 
@@ -108,11 +110,12 @@ def unique_strings(values):
     return list(result.values())
 
 
-def artist_names(lines):
+def artist_credits(lines):
     portrait_lines = [line for line in lines if line["y"] < 0.67]
-    names = []
+    credits = []
     for handle in portrait_lines:
-        if not SOCIAL_HANDLE.fullmatch(handle["text"].strip()):
+        match = SOCIAL_HANDLE.fullmatch(handle["text"].strip())
+        if not match or not handle_key("instagram", match[1]):
             continue
         labels = [
             line for line in portrait_lines
@@ -121,9 +124,13 @@ def artist_names(lines):
             and line["text"].isupper()
             and ARTIST_LABEL.fullmatch(line["text"])
         ]
-        if labels:
-            names.append(max(labels, key=lambda line: line["height"])["text"])
-    return unique_strings(names)
+        label = max(labels, key=lambda line: line["height"], default=None)
+        credits.append({
+            "name": label["text"] if label else None,
+            "platform": "instagram",
+            "handle": match[1],
+        })
+    return credits
 
 
 def parse_poster(ocr, posted_at):
@@ -171,12 +178,14 @@ def parse_poster(ocr, posted_at):
         line["text"] for line in lines
         if re.search(r"หมายเหตุ|\bnote\s*:|\binvite(?:d)? only\b", line["text"], re.I)
     ]
+    credits = artist_credits(lines)
     return {
         "title": title,
         "date_local": confirmed_date.isoformat() if confirmed_date else None,
         "time_local": start,
         "detail": detail,
-        "artists": artist_names(lines),
+        "artists": unique_strings(credit["name"] for credit in credits if credit["name"]),
+        "artist_credits": credits,
         "note": "\n".join(unique_strings([*detail, *note_lines])) or None,
         "hashtags": unique_strings(
             tag for line in lines if line["y"] > 0.64 for tag in HASHTAG.findall(line["text"])
@@ -263,6 +272,7 @@ def event_records(state, overrides):
                 "uid": uid, "start": start, "title": fields["title"], "source": post["source"],
                 "detail": fields.get("detail", []), "updated": datetime.fromisoformat(post["published_at"]),
                 "artists": fields.get("artists", []),
+                "artist_credits": fields.get("artist_credits", []),
                 "note": fields.get("note", "\n".join(fields.get("detail", [])) or None),
                 "hashtags": [
                     *fields.get("hashtags", []),
@@ -282,30 +292,32 @@ def event_records(state, overrides):
         ]
         for field in ("artists", "hashtags"):
             event[field] = unique_strings(value for item in current for value in item[field])
+        event["artist_credits"] = [credit for item in current for credit in item["artist_credits"]]
         notes = unique_strings(line for item in current if item["note"] for line in item["note"].splitlines())
         event["note"] = "\n".join(notes) or None
         events.append(event)
     return sorted(events, key=lambda event: (event["start"], event["uid"])), queued
 
 
-def website_events(events):
-    return {
-        "schema_version": 1,
-        "events": [
-            {
-                "id": event["uid"],
-                "title": event["title"],
-                "artists": event["artists"],
-                "starts_at": event["start"].isoformat(),
-                "timezone": BANGKOK.key,
-                "note": event["note"],
-                "hashtags": event["hashtags"],
-                "status": "cancelled" if event["cancelled"] else "scheduled",
-                "source_url": event["source"],
-            }
-            for event in events
-        ],
-    }
+def website_events(events, index):
+    records = []
+    for event in events:
+        credits = match_credits(event["artist_credits"], index)
+        credited_names = [credit["name"] for credit in credits if credit["name"]]
+        records.append({
+            "id": event["uid"],
+            "title": event["title"],
+            "artists": unique_strings([*event["artists"], *credited_names]),
+            "artist_ids": unique_strings(credit["artist_id"] for credit in credits if credit["artist_id"]),
+            "artist_credits": credits,
+            "starts_at": event["start"].isoformat(),
+            "timezone": BANGKOK.key,
+            "note": event["note"],
+            "hashtags": event["hashtags"],
+            "status": "cancelled" if event["cancelled"] else "scheduled",
+            "source_url": event["source"],
+        })
+    return {"schema_version": 1, "events": records}
 
 
 def escape(value):
@@ -364,12 +376,15 @@ def main():
     parser.add_argument("--ocr", type=Path)
     parser.add_argument("--state", type=Path, default=Path("data/state.json"))
     parser.add_argument("--overrides", type=Path, default=Path("data/overrides.json"))
+    parser.add_argument("--artist-catalog", type=Path, default=Path("data/artists.json"))
     parser.add_argument("--output", type=Path, default=Path("_site"))
     parser.add_argument("--post", action="append", default=[], help="Process a specific X post by ID.")
     parser.add_argument("--render-only", action="store_true")
     args = parser.parse_args()
     state = read_json(args.state, {"version": 1, "checkpoint": None, "posts": {}})
     overrides = read_json(args.overrides, {})
+    catalog = json.loads(args.artist_catalog.read_text())
+    index = catalog_index(catalog)
     if not args.render_only:
         if not args.ocr:
             parser.error("--ocr is required to sync")
@@ -391,7 +406,8 @@ def main():
     events, review = event_records(state, overrides)
     args.output.mkdir(parents=True, exist_ok=True)
     (args.output / "calendar.ics").write_bytes(calendar(events))
-    write_json(args.output / "events.json", website_events(events))
+    write_json(args.output / "events.json", website_events(events, index))
+    write_json(args.output / "artists.json", catalog)
     if not args.render_only:
         write_json(args.state, state)
     print(json.dumps({"events": len(events), "review": review}, ensure_ascii=False, indent=2))
